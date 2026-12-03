@@ -1,0 +1,27 @@
+# Shopify App Configuration (Shopify CLI v3+)
+name = "Meridian Search & Discovery"
+client_id = "YOUR_SHOPIFY_CLIENT_ID"
+application_url = "https://discovery.yourdomain.com"
+embedded = true
+
+[access_scopes]
+scopes = "read_products,write_products,read_inventory,read_orders,read_Reports,write_app_proxy"
+
+[webhooks]
+api_version = "2025-01"
+
+  [[webhooks.subscriptions]]
+  topics = [ "products/create", "products/update", "products/delete" ]
+  uri = "/api/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "inventory_levels/update", "collections/update" ]
+  uri = "/api/webhooks/shopify"
+
+[app_proxy]
+url = "https://discovery.yourdomain.com/api/storefront"
+subpath = "discovery"
+prefix = "apps"
+
+[pos]
+embedded = false

@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --surface-canvas: #F8F9FB;
+    --surface-card: #FFFFFF;
+    --surface-subtle: #F3F5F8;
+    --border-subtle: #E6E8EE;
+    --border-strong: #CBD5E1;
+    --ink-primary: #0F172A;
+    --ink-secondary: #475569;
+    --ink-muted: #64748B;
+    --accent-cobalt: #2563EB;
+    --accent-cobalt-hover: #1D4ED8;
+    --accent-cobalt-soft: #EFF6FF;
+    --accent-emerald: #059669;
+    --accent-emerald-soft: #ECFDF5;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code, pre, kbd, .font-mono-tech {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Crisp TextAtlas-inspired surface & control primitives (anti-slop: solid surfaces, whisper borders) */
+.polaris-card,
+.card-editorial {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.polaris-btn-primary,
+.btn-ink {
+  background-color: var(--accent-cobalt);
+  color: #FFFFFF;
+  border: 1px solid var(--accent-cobalt);
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.18);
+  transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
+}
+
+.polaris-btn-primary:hover,
+.btn-ink:hover {
+  background-color: var(--accent-cobalt-hover);
+  border-color: var(--accent-cobalt-hover);
+}
+
+.polaris-btn-primary:active,
+.btn-ink:active {
+  transform: scale(0.985);
+}
+
+.polaris-btn,
+.btn-outline-editorial {
+  background-color: #FFFFFF;
+  color: #1E293B;
+  border: 1px solid #D5DAE3;
+  border-radius: 8px;
+  font-weight: 500;
+  box-shadow: 0 1px 1px rgba(15, 23, 42, 0.03);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.polaris-btn:hover,
+.btn-outline-editorial:hover {
+  background-color: #F8FAFC;
+  border-color: #B6C0CE;
+  color: #0F172A;
+}
+
+.polaris-btn-danger {
+  background-color: #FFFFFF;
+  color: #DC2626;
+  border: 1px solid #FECACA;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.polaris-btn-danger:hover {
+  background-color: #FEF2F2;
+  border-color: #FCA5A5;
+}
+
+.polaris-input {
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  color: #0F172A;
+  outline: none;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.polaris-input:focus {
+  border-color: var(--accent-cobalt);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.polaris-link {
+  color: var(--accent-cobalt);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.polaris-link:hover {
+  color: var(--accent-cobalt-hover);
+  text-decoration: underline;
+}
+
+.polaris-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #F1F5F9;
+  color: #1E293B;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.kbd-key {
+  border: 1px solid #DCE1EA;
+  border-radius: 5px;
+  background-color: #FFFFFF;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #64748B;
+  font-family: var(--font-sans);
+}

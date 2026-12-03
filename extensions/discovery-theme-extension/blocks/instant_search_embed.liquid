@@ -1,0 +1,32 @@
+{% comment %}
+  App Embed Block: Global Instant Predictive Search & Web Pixel Telemetry
+{% endcomment %}
+<div
+  id="meridian-instant-search-embed"
+  data-shop-domain="{{ shop.permanent_domain }}"
+  data-proxy-base="/apps/discovery"
+  data-placeholder="{{ block.settings.placeholder_text | escape }}"
+></div>
+
+<script src="{{ 'meridian-storefront.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Meridian Instant Search",
+  "target": "body",
+  "settings": [
+    {
+      "type": "text",
+      "id": "placeholder_text",
+      "label": "Search Input Placeholder",
+      "default": "Search products, SKUs, or guides..."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_keyboard_shortcut",
+      "label": "Enable Ctrl/Cmd + K Shortcut",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

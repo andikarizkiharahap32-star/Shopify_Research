@@ -1,0 +1,37 @@
+{% comment %}
+  Online Store 2.0 Section Block: Variant-Accurate Collection Filter & Product Grid
+{% endcomment %}
+<section
+  class="meridian-collection-discovery"
+  data-meridian-collection="{{ collection.handle }}"
+  data-proxy-base="/apps/discovery"
+>
+  <div class="meridian-discovery-toolbar">
+    <span data-meridian-count>Loading catalog...</span>
+  </div>
+  <div class="meridian-discovery-layout">
+    <aside data-meridian-facets></aside>
+    <div data-meridian-hits-grid></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Meridian Faceted Grid",
+  "target": "section",
+  "enabled_on": {
+    "templates": ["collection", "search"]
+  },
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 12,
+      "max": 48,
+      "step": 12,
+      "default": 24,
+      "label": "Products per page"
+    }
+  ]
+}
+{% endschema %}

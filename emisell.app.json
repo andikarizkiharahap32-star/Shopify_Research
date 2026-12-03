@@ -1,0 +1,17 @@
+{
+  "name": "Meridian Search & Discovery",
+  "handle": "meridian-search-discovery",
+  "apiVersion": "v1",
+  "requiredScopes": [
+    "read_catalogs",
+    "read_collections",
+    "read_inventory",
+    "read_orders",
+    "read_products"
+  ],
+  "endpoints": {
+    "products": "GET /v1/products",
+    "productDetail": "GET /v1/products/:id",
+    "inventory": "GET /v1/products?view=inventory"
+  }
+}

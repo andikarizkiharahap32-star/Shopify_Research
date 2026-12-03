@@ -1,0 +1,30 @@
+{% comment %}
+  Online Store 2.0 PDP Block: Related & Complementary Cross-Sell Recommendations
+{% endcomment %}
+<section
+  class="meridian-pdp-recommendations"
+  data-meridian-product-handle="{{ product.handle }}"
+  data-proxy-base="/apps/discovery"
+  data-heading="{{ block.settings.heading | escape }}"
+>
+  <div data-meridian-complementary-slot></div>
+  <div data-meridian-related-slot></div>
+</section>
+
+{% schema %}
+{
+  "name": "Meridian Recommendations",
+  "target": "section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Pairs Well With"
+    }
+  ]
+}
+{% endschema %}

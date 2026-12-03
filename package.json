@@ -1,0 +1,41 @@
+{
+  "name": "meridian-search-discovery",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack Shopify Search & Discovery recreation with Hybrid Lexical/Semantic Search, Variant-Level Faceted Filtering, Merchandising Rules, Product Recommendations, and Analytics",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,green \"tsx watch --ignore ./data/** src/server/index.ts\" \"vite\"",
+    "dev:server": "tsx watch --ignore ./data/** src/server/index.ts",
+    "dev:web": "vite",
+    "build": "tsc --noEmit && vite build",
+    "start": "node --import tsx src/server/index.ts",
+    "tunnel": "ngrok http 3001",
+    "tunnel:dev": "ngrok http 5173",
+    "test": "tsx src/server/__tests__/engine.test.ts"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.7",
+    "@tailwindcss/vite": "^4.1.4",
+    "clsx": "^2.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwindcss": "^4.1.4",
+    "typesense": "^2.0.3"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.2"
+  }
+}

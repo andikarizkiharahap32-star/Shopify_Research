@@ -1,0 +1,6 @@
+api_version = "2025-01"
+
+[[extensions]]
+name = "Meridian Search & Discovery Blocks"
+handle = "meridian-discovery-theme-ext"
+type = "theme"
